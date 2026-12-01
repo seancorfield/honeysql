@@ -378,8 +378,8 @@ renders that expression followed by `IGNORE NULLS` or `RESPECT NULLS`:
 (sql/format-expr [:array_agg [:respect-nulls :a]])
 ;;=> ["ARRAY_AGG(a RESPECT NULLS)"]
 (sql/format-expr [:over [[:lag [:ignore-nulls :active]]
-                               {:partition-by :device
-                                :order-by [[:timestamp :asc]]}]])
+                         {:partition-by :device
+                          :order-by [[:timestamp :asc]]}]])
 ;; => ["LAG(active IGNORE NULLS) OVER (PARTITION BY device ORDER BY timestamp ASC)"]
 ```
 

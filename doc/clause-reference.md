@@ -1245,6 +1245,15 @@ user=> (sql/format (-> (select :id
 ["SELECT id, AVG(salary) OVER () AS Average, MAX(salary) OVER () AS MaxSalary FROM employee"]
 ```
 
+The `OVER` expression can be quite complex:
+
+```clojure
+user=> (sql/format-expr [:over [[:lag [:ignore-nulls :active]]
+                                {:partition-by :device
+                                 :order-by [[:timestamp :asc]]}]])
+["LAG(active IGNORE NULLS) OVER (PARTITION BY device ORDER BY timestamp ASC)"]
+```
+
 ## frame
 
 `:frame` adds a window frame (the `ROWS` / `RANGE` / `GROUPS` portion of a
