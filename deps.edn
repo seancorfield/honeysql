@@ -5,7 +5,7 @@
  {;; versions to test against:
   :1.10 {:override-deps {org.clojure/clojure {:mvn/version "1.10.3"}}}
   :1.11 {:override-deps {org.clojure/clojure {:mvn/version "1.11.4"}}}
-  :1.12 {:override-deps {org.clojure/clojure {:mvn/version "1.12.7"}}}
+  :1.12 {:override-deps {org.clojure/clojure {:mvn/version "1.12.8"}}}
   :1.13 {:override-deps {org.clojure/clojure {:mvn/version "1.13.0-alpha11"}}}
 
   :elide ; to test #409 (assertion on helper docstrings)
@@ -30,12 +30,12 @@
   :jolt
   {:extra-deps {io.github.jolt-lang/time
                 {:git/url "https://github.com/jolt-lang/time.git"
-                 :git/sha "6c12a58d08586ca60421099d2d3d0bcd473238ac"}}}
+                 :git/sha "075c09edd9fd01f78ad08f380b82c250a87fbc04"}}}
 
   :gen-doc-tests {:replace-paths ["build"]
                   :extra-deps {babashka/fs {:mvn/version "0.5.34"}
                                com.github.lread/test-doc-blocks {:mvn/version "1.2.22"}}
-                  :override-deps {org.clojure/clojure {:mvn/version "1.12.7"}}
+                  :override-deps {org.clojure/clojure {:mvn/version "1.12.8"}}
                   :main-opts ["-m" "honey.gen-doc-tests"]}
 
   :test-doc {:replace-paths ["src" "target/test-doc-blocks/test"]}
