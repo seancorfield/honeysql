@@ -66,7 +66,9 @@
 ;; test-related utilities and tasks:
 
 (defn- get-versions [opts]
-  (if (:all-versions opts) ["elide" "1.11" "1.12" "1.13" "cljs"] ["1.10"]))
+  (if (:all-versions opts)
+    ["elide" "1.11" "1.12" "1.13" "cljs"]
+    [(str "1." (:clj opts "10"))]))
 
 (defn- testing-str [v]
   (str "Testing " (if (= v "cljs") "ClojureScript" (str "Clojure " v))))
@@ -84,7 +86,9 @@
                     ":test-doc-clj"))))))
 
 (defn run-tests "Run tests for the specified Clojure versions."
-  {:org.babashka/cli {:spec {:all-versions {:coerce :boolean}}}}
+  {:org.babashka/cli {:spec {:all-versions {:coerce :boolean}
+                             :clj          {} ; string
+                             }}}
   [opts]
   (let [versions (get-versions opts)]
     (doseq [v versions]

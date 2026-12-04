@@ -2,6 +2,7 @@
 
 * 2.8.86 in progress
   * Add `IGNORE NULLS` example in window expressions via PR [#622](https://github.com/seancorfield/honeysql/pull/622) from [@danielneal](https://github.com/danielneal).
+  * Add `--clj` option to `bb test` to test against a specific Clojure version.
   * Update dev/test deps.
 
 * 2.8.85 -- 2026-10-20

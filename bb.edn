@@ -1,3 +1,7 @@
+;; all tasks that run tests can also accept:
+;;   --all-versions - run tests against all supported Clojure versions
+;;   --clj <nn>     - indicate which Clojure version to test (defaults to 1.10)
+
 {:paths ["."]
  :deps {io.github.babashka/deps-deploy {:mvn/version "0.0.1"}}
 
