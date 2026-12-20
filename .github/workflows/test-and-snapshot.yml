@@ -60,7 +60,7 @@ jobs:
             ~/.clojure
             ~/.cpcache
             ~/.deps.clj
-          key: ${{ runner.os }}-${{ hashFiles('**/deps.edn', '**/bb.edn') }}
+          key: ${{ runner.os }}-${{ matrix.java }}-${{ hashFiles('**/deps.edn', '**/bb.edn') }}
       - name: Run Tests
         run: bb ci
       - name: Check cljdoc.edn
