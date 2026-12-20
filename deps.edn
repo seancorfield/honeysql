@@ -30,10 +30,10 @@
   :jolt
   {:extra-deps {io.github.jolt-lang/time
                 {:git/url "https://github.com/jolt-lang/time.git"
-                 :git/sha "075c09edd9fd01f78ad08f380b82c250a87fbc04"}}}
+                 :git/sha "635b9a2d71bb7828ccdc42e03857aa0b8c061706"}}}
 
   :gen-doc-tests {:replace-paths ["build"]
-                  :extra-deps {babashka/fs {:mvn/version "0.5.34"}
+                  :extra-deps {babashka/fs {:mvn/version "0.5.35"}
                                com.github.lread/test-doc-blocks {:mvn/version "1.2.22"}}
                   :override-deps {org.clojure/clojure {:mvn/version "1.12.8"}}
                   :main-opts ["-m" "honey.gen-doc-tests"]}

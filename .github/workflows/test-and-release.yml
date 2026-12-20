@@ -17,7 +17,7 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
       - name: Setup Clojure and Babashka
-        uses: DeLaGuardo/setup-clojure@6d46099eae24853c33c0482f2bb54edf4f1a4c74
+        uses: DeLaGuardo/setup-clojure@e52ec2c2f8881b320830b7ebc95469094a76f063
         with:
           cli: '1.12.8.1686'
           bb: latest
