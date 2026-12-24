@@ -490,11 +490,13 @@
           (if (str/starts-with? n "'")
             (let [ident   (subs n 1)
                   ident-l (str/lower-case ident)]
+              (suspicious-entity-check ident)
               (binding [*options* (cond-> *options*
                                     (= ident-l "array") (assoc :quoted nil))]
                 (format-entity (keyword ident))))
-            (-> n (dehyphen) (upper-case)))]
-      (suspicious-entity-check sql)
+            (do
+              (suspicious-entity-check n)
+              (-> n (dehyphen) (upper-case))))]
       sql)))
 
 (defn ^:no-doc sym->kw
