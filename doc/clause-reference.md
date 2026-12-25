@@ -412,6 +412,8 @@ needed and it is mostly present to provide the same
 functionality for clauses that `[:raw ..]` provides
 for expressions (which usage is likely to be more common).
 
+> Note: It should go without saying but you should never pass user input directly into `:raw`, as it could lead to SQL injection vulnerabilities.
+
 # SQL Clauses
 
 HoneySQL supports the following SQL clauses as a data DSL.

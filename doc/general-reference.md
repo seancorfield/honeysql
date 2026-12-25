@@ -75,6 +75,8 @@ qualifier from the name, regardless of the `:dialect` or `:quoted` settings:
 ;;=> ["UPDATE table SET [foo-bar] = ?, [baz/quux] = ?" 1 2]
 ```
 
+> Note: Since not all valid table/column names can be legally represented as keywords (or symbols) in Clojure, you might find a need where you have to construct a keyword (or symbol) programmatically from a string. It should go without saying but you should never convert user input directly into keywords (or symbols) for use in the DSL, as it could lead to SQL injection vulnerabilities.
+
 ## Tuples and Composite Values
 
 Some databases support "composite values" which are usually

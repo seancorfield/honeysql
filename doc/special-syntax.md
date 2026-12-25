@@ -609,6 +609,8 @@ parameters from them:
 
 `:raw` is also supported as a SQL clause for the same reason.
 
+> Note: It should go without saying but you should never pass user input directly into `:raw`, as it could lead to SQL injection vulnerabilities.
+
 ## Column Descriptors
 
 There are three types of descriptors that vary
