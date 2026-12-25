@@ -17,7 +17,7 @@ jobs:
       - name: Setup Clojure and Babashka
         uses: DeLaGuardo/setup-clojure@e52ec2c2f8881b320830b7ebc95469094a76f063
         with:
-          cli: '1.12.8.1686'
+          cli: '1.12.8.1691'
           bb: latest
       - name: Cache All The Things
         uses: actions/cache@v6
@@ -49,7 +49,7 @@ jobs:
       - name: Setup Clojure and Babashka
         uses: DeLaGuardo/setup-clojure@e52ec2c2f8881b320830b7ebc95469094a76f063
         with:
-          cli: '1.12.8.1686'
+          cli: '1.12.8.1691'
           bb: latest
       - name: Cache All The Things
         uses: actions/cache@v6
