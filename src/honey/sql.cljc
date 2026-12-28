@@ -1185,12 +1185,12 @@
                   [t-sql & t-params] (format-entity-alias table)
                   [c-sqls c-params] (reduce-sql (map format-entity-alias) cols)]
               (-> [(str (sql-kw k) " " t-sql
-                        " "
                         (when (seq cols)
-                          (str "("
+                          (str " ("
                                (join ", " c-sqls)
-                               ") "))
+                               ")"))
                         overriding
+                        " "
                         sql)]
                   (into* t-params c-params cols-params params)))
             (sequential? (second table))
