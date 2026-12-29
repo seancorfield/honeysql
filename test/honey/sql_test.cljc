@@ -1427,7 +1427,15 @@ ORDER BY id = ? DESC
                       :values [[1 2]]})))
   (is (= ["INSERT INTO table (a, b) OVERRIDING SYSTEM VALUE VALUES (?, ?)" 1 2]
          (sut/format {:insert-into [{:overriding-value :system} :table]
-                      :values [{:a 1 :b 2}]}))))
+                      :values [{:a 1 :b 2}]})))
+  (is (= ["INSERT INTO table (a, b) OVERRIDING SYSTEM VALUE SELECT c, d FROM other"]
+         (sut/format {:insert-into [{:overriding-value :system}
+                                    [:table [:a :b]]
+                                    {:select [:c :d] :from :other}]})))
+  (is (= ["INSERT INTO table OVERRIDING USER VALUE SELECT c, d FROM other"]
+         (sut/format {:insert-into [{:overriding-value :user}
+                                    :table
+                                    {:select [:c :d] :from :other}]}))))
 
 (deftest issue-497-alias
 
