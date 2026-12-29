@@ -1,6 +1,7 @@
 # Changes
 
 * 2.8.86 in progress
+  * Fix [#623](https://github.com/seancorfield/honeysql/issues/623) (`:overriding-value`) via PR [#624](https://github.com/seancorfield/honeysql/pull/624) from [@chaploud](https://github.com/chaploud).
   * Add `IGNORE NULLS` example in window expressions via PR [#622](https://github.com/seancorfield/honeysql/pull/622) from [@danielneal](https://github.com/danielneal).
   * Add `--clj` option to `bb test` to test against a specific Clojure version.
   * Update dev/test deps.
